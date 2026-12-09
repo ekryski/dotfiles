@@ -44,10 +44,12 @@ fi
 export GPG_TTY=$(tty)
 
 # --- google cloud sdk ----------------------------------------------------
-# Only present if the gcloud cask is installed.
-_gcloud_sdk="$HOMEBREW_PREFIX/Caskroom/google-cloud-sdk/latest/google-cloud-sdk"
-if [[ -d "$_gcloud_sdk" ]]; then
-  source "$_gcloud_sdk/path.zsh.inc"
+# Only present if the gcloud-cli cask is installed, which puts the SDK here
+# (not in the Caskroom) and links gcloud, bq and gsutil into Homebrew's bin.
+# Completion only: path.zsh.inc would put the SDK's own copies on PATH, and
+# the playbook links kubectl and the GKE auth plugin into ~/.local/bin.
+_gcloud_sdk="$HOMEBREW_PREFIX/share/google-cloud-sdk"
+if [[ -r "$_gcloud_sdk/completion.zsh.inc" ]]; then
   source "$_gcloud_sdk/completion.zsh.inc"
 fi
 unset _gcloud_sdk
