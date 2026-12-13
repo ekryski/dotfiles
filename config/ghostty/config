@@ -29,7 +29,7 @@ shell-integration = detect
 shell-integration-features = cursor,sudo,title
 
 # --- scrollback ----------------------------------------------------------
-scrollback-limit = 100000
+scrollback-limit = 1000000
 copy-on-select = clipboard
 
 # --- keybindings ---------------------------------------------------------
